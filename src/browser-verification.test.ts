@@ -39,6 +39,13 @@ test('跟随机器按有效区域识别台湾并保留简体偏好，不放过�
  expect(verifyBrowser({...ctx,machine:{...ctx.machine,locale_country:'CN'}},observed,true,'',false).failures.find(row=>row.label==='本机区域')?.ok).toBe(false);
  expect(verifyBrowser({...ctx,machine:{...ctx.machine,location_enabled:true}},observed,true,'',false).failures.find(row=>row.label==='本机定位')?.ok).toBe(false);
 });
+test('菲律宾环境仅在出口国家、时区和本机区域一致时通过',()=>{
+ const ctx:BrowserContext={...context,region:{id:'ph',label:'菲律宾',country:'PH',language:'en-PH',locale:'en_PH',timezone:'Asia/Manila'},config:{...context.config,follow_machine:true},machine:{...context.machine,platform:'macos',timezone:'Asia/Manila',languages:['en-PH'],locale:'en_PH',locale_country:'PH'}};
+ const observed:Report={...report,platform:'MacIntel',language:'en-PH',languages:['en-PH','en'],timezone:'Asia/Manila',exit:{...report.exit!,country:'PH',city:'Pasig City',timezone:'Asia/Manila'}};
+ expect(verifyBrowser(ctx,observed,true,'',false).phase).toBe('passed');
+ expect(verifyBrowser(ctx,{...observed,exit:{...observed.exit!,country:'SG'}},true,'',false).checks.find(row=>row.label==='出口国家')?.ok).toBe(false);
+ expect(verifyBrowser(ctx,{...observed,timezone:'Asia/Singapore'},true,'',false).phase).toBe('failed');
+});
 test('目标未知和未读到有效区域保持待测，不能冒充已知冲突或通过',()=>{
  const result=verifyBrowser({...context,region:null},report,true,'',false);
  expect(result.phase).toBe('failed');

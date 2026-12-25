@@ -51,7 +51,7 @@ int main(void) { @autoreleasepool {
     NSArray *presets = @[
         @[@"en-US", @"en_US"], @[@"en-US", @"en_US"], @[@"en-CA", @"en_CA"],
         @[@"en-GB", @"en_GB"], @[@"fr", @"fr_FR"], @[@"de", @"de_DE"],
-        @[@"ja", @"ja_JP"], @[@"ko", @"ko_KR"], @[@"en-SG", @"en_SG"],
+        @[@"ja", @"ja_JP"], @[@"ko", @"ko_KR"], @[@"en-SG", @"en_SG"], @[@"en-PH", @"en_PH"],
         @[@"zh-Hant", @"zh_TW"], @[@"zh-Hant", @"zh_HK"],
         @[@"zh-Hans", @"zh_CN"], @[@"en-AU", @"en_AU"]
     ];
@@ -86,5 +86,5 @@ int main(void) { @autoreleasepool {
     synchronizeOK = NO;
     NSCAssert(json(rf_system_region("en-US", "en_US"))[@"error"] != nil, @"failed preference synchronization reported success");
     if (failures) return 1;
-    puts("Isolated system region checks passed: read-only preflight, 13 presets, fallback languages, invalid inputs and synchronization failure.");
+    puts("Isolated system region checks passed: read-only preflight, 14 presets, fallback languages, invalid inputs and synchronization failure.");
 } return 0; }

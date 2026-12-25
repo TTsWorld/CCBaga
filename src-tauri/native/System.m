@@ -139,7 +139,7 @@ char *rf_system_location(void) {
 
 // ----- 地区操作由 Rust 目录限定；等价地区标识共用只读校验，写入后读回 -----
 static BOOL validRegion(NSString *language, NSString *locale) {
-    NSArray *allowed = @[@"en-US", @"en-CA", @"en-GB", @"en-SG", @"en-AU", @"fr", @"de", @"ja", @"ko", @"zh-Hans", @"zh-Hant"];
+    NSArray *allowed = @[@"en-US", @"en-CA", @"en-GB", @"en-SG", @"en-PH", @"en-AU", @"fr", @"de", @"ja", @"ko", @"zh-Hans", @"zh-Hant"];
     if (![allowed containsObject:language] || !locale.length) return NO;
     // macOS 的 zh_Hans_CN 与目录的 zh_CN 先规范化再比较，仍以系统地区目录为边界。
     NSString *canonical = [NSLocale canonicalLocaleIdentifierFromString:locale];

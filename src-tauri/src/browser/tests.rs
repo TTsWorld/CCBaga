@@ -610,6 +610,32 @@ fn windows_report_requires_real_platform_cpu_and_version() {
 }
 
 #[test]
+fn philippines_browser_configuration_accepts_local_language_and_timezone() {
+    let mut machine = machine();
+    machine.timezone = "Asia/Manila".into();
+    machine.timezones.push(machine.timezone.clone());
+    machine.locale = "en_PH".into();
+    machine.locale_country = "PH".into();
+    machine.languages = vec!["en-PH".into()];
+    let mut config = Config::default();
+    assert_eq!(config.region(&machine).map(|r| r.id), Some("ph"));
+    config.follow_machine = false;
+    config.language = "en-PH".into();
+    config.timezone = "Asia/Manila".into();
+    assert!(config.validate(&machine).is_ok());
+    assert_eq!(config.region(&machine).map(|r| r.id), Some("ph"));
+    let args = config::arguments(
+        &config,
+        &machine,
+        Path::new("/profile"),
+        "http://127.0.0.1/page",
+        "148",
+    );
+    assert!(args.contains(&"--lang=en-PH".into()));
+    assert!(args.contains(&"--timezone=Asia/Manila".into()));
+}
+
+#[test]
 fn follow_machine_taiwan_preserves_language_script_and_checks_actual_country() {
     let mut machine = machine();
     machine.timezone = "Asia/Taipei".into();

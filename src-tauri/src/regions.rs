@@ -86,6 +86,14 @@ const REGIONS: &[Region] = &[
         timezone: "Asia/Singapore",
     },
     Region {
+        id: "ph",
+        country: "PH",
+        label: "菲律宾 · 马尼拉",
+        language: "en-PH",
+        locale: "en_PH",
+        timezone: "Asia/Manila",
+    },
+    Region {
         id: "tw",
         country: "TW",
         label: "台湾 · 台北",
@@ -131,6 +139,25 @@ pub fn get_regions() -> &'static [Region] {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn philippines_preset_matches_manual_and_machine_settings() {
+        let region = find("ph").expect("Philippines should be a supported region");
+        assert_eq!(
+            (
+                region.country,
+                region.language,
+                region.locale,
+                region.timezone
+            ),
+            ("PH", "en-PH", "en_PH", "Asia/Manila")
+        );
+        assert_eq!(matching("en-PH", "Asia/Manila").map(|r| r.id), Some("ph"));
+        assert_eq!(
+            matching_country("PH", "Asia/Manila").map(|r| r.id),
+            Some("ph")
+        );
+        assert!(matching_country("SG", "Asia/Manila").is_none());
+    }
     #[test]
     fn effective_country_is_explicit_and_region_overrides_win() {
         for locale in [
@@ -187,7 +214,7 @@ mod tests {
     }
     #[test]
     fn catalog_does_not_expand_or_equate_distinct_iana_zones() {
-        assert_eq!(REGIONS.len(), 13);
+        assert_eq!(REGIONS.len(), 14);
         assert!(matching("en-US", "America/Chicago").is_none());
         assert!(matching("en-US", "America/Phoenix").is_none());
         assert!(matching("en-US", "US/Pacific").is_none());

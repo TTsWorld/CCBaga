@@ -97,8 +97,8 @@ impl Config {
         }
         proxy(&self.proxy)?;
         if ![
-            "en-US", "en-CA", "en-GB", "en-SG", "en-AU", "en", "zh-Hans", "zh-Hant", "fr", "de",
-            "es", "it", "ja", "ko",
+            "en-US", "en-CA", "en-GB", "en-SG", "en-PH", "en-AU", "en", "zh-Hans", "zh-Hant", "fr",
+            "de", "es", "it", "ja", "ko",
         ]
         .contains(&self.language.as_str())
             || !machine.timezones.contains(&self.timezone)
